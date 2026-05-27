@@ -22,7 +22,7 @@ def create_habit(habit: HabitCreate, db: Session = Depends(get_db)):
 
 @app.get("/habits", response_model=list[HabitResponse])
 def get_all_habits(db: Session = Depends(get_db)):
-    return crud.get_habits(db)
+    return crud.get_all(db)
 
 @app.get("/habits/{habit_id}", response_model=HabitResponse)
 def get_habit(habit_id: int, db: Session=Depends(get_db)):
