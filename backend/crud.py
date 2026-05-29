@@ -22,8 +22,8 @@ def update_habit(db: Session, habit_id: int, habit: HabitUpdate):
     if not db_habit:
         return None
     
-    update_habit = habit.model_dump(exclude_unset=True)
-    for key, value in update_habit.items():
+    update_data = habit.model_dump(exclude_unset=True)
+    for key, value in update_data.items():
         setattr(db_habit, key, value)
 
     db.commit()

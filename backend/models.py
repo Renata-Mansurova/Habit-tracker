@@ -11,4 +11,4 @@ class Habits(Base):
     frequency = Column(String)
     completed = Column(Boolean, default=False)
     created_at = Column(DateTime, default=func.now())
-    updated_at = Column(DateTime, onupdate=func.now())
+    updated_at = Column(DateTime, default=func.now(), onupdate=func.now())
