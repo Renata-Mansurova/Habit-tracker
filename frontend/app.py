@@ -61,7 +61,7 @@ if response.ok:
         payload = {
             "name": name,
             "notes": notes,
-            "priority": select_priority,
+            "priority": priority,
             "frequency": frequency
         }
 
@@ -100,7 +100,7 @@ if response.ok:
             st.subheader(habit["name"])
             if habit["notes"] is not None:
                 st.write(habit["notes"])
-            if habit["frequency"] is not '':
+            if habit["frequency"]:
                 st.write(f"Частота: {habit['frequency']}")
             if habit["priority"] is not None:
                 st.write(f"Приоритетность: {habit['priority']}")
@@ -165,6 +165,8 @@ if response.ok:
                     key=f'prior_{habit["id"]}'
                 )
 
+                priority = None if select_priority == '' else select_priority
+
                 frequency = st.text_input(
                     "Частота выполнения",
                     value=habit["frequency"] or "",
@@ -176,7 +178,7 @@ if response.ok:
                     payload = {
                         "name": name,
                         "notes": notes,
-                        "priority": select_priority,
+                        "priority": priority,
                         "frequency": frequency
                     }
 
