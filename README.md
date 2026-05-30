@@ -155,14 +155,3 @@ DELETE /habits/{habit_id}
   "frequency": "Каждый день",
   "completed": false
 }
-```
-
-## Автор
-
-Учебный проект по изучению:
-
-- FastAPI
-- SQLAlchemy
-- SQLite
-- Streamlit
-- REST API
