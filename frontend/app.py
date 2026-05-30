@@ -55,6 +55,7 @@ if response.ok:
 
         if not name:
             st.warning("Введите название привычки")
+            st.stop()
 
         priority = None if select_priority == '' else select_priority
 
@@ -73,7 +74,6 @@ if response.ok:
             )
 
             if response.ok:
-                result = response.json()
                 st.toast("Привычка успешно добавлена🎆")
                 st.rerun()
 
@@ -124,8 +124,7 @@ if response.ok:
                     )
 
                     if response.ok:
-                        result = response.json()
-                        st.success("Вы успешно внедрили привычку!✅")
+                        st.success("Статус привычки изменен")
                         st.rerun()
 
                     else:
@@ -190,7 +189,6 @@ if response.ok:
                         )
 
                         if response.ok:
-                            result = response.json()
                             st.success("Привычка успешно обновлена!")
                             st.rerun()
 
